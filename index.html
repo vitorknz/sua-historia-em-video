@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua história em vídeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120e24;--bg2:#1c1638;--card:#241d46;--ink:#f6f2ff;--mute:#b9b0d8;--y:#ffd23f;--p:#ff6f9c;--ol:#1b1424}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.6vw,48px);text-transform:uppercase;-webkit-text-stroke:2px var(--ol);paint-order:stroke fill}
+.k{color:var(--y)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:18px;background:var(--y);color:var(--ol);font:900 18px Montserrat,sans-serif;text-decoration:none;border:4px solid var(--ol);box-shadow:0 6px 0 var(--ol);cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--ol)}
+.btn.alt{background:#fbf8f2}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(18,14,36,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--ol)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.logo{font-weight:900;font-size:20px;text-decoration:none}
+.logo b{color:var(--y)}
+nav .links{display:flex;gap:22px;font-weight:700;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .btn{min-height:44px;font-size:15px;padding:0 18px;box-shadow:0 4px 0 var(--ol)}
+@media(max-width:760px){nav .links{display:none}.logo{font-size:17px}nav .btn{font-size:14px;padding:0 14px}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(#0c0a1e,#241a52 60%,#3a2462);overflow:hidden}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff8 50%,transparent),radial-gradient(2px 2px at 30% 70%,#fff6 50%,transparent),radial-gradient(3px 3px at 80% 15%,#ffd23f99 50%,transparent),radial-gradient(2px 2px at 60% 40%,#fff7 50%,transparent),radial-gradient(2px 2px at 90% 60%,#fff6 50%,transparent),radial-gradient(3px 3px at 45% 12%,#fff8 50%,transparent),radial-gradient(2px 2px at 20% 45%,#ffd23f88 50%,transparent);pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,72px);text-transform:uppercase;-webkit-text-stroke:3px var(--ol);paint-order:stroke fill;text-shadow:0 6px 0 var(--ol)}
+.hero .sub{margin-top:20px;font-size:clamp(17px,1.8vw,20px);color:#e4dcff;max-width:34em;font-weight:500}
+.price{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.tag{display:inline-block;background:#fbf8f2;color:var(--ol);border:4px solid var(--ol);border-radius:16px;padding:6px 16px;font-weight:900;box-shadow:0 5px 0 var(--ol);transform:rotate(-3deg)}
+.tag big{font-size:30px}
+.mini{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--mute);font-weight:700;font-size:14px}
+.mini span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--y);border:2px solid var(--ol);margin-right:8px;vertical-align:1px}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:560px}
+.phone{position:relative;width:min(300px,70vw);aspect-ratio:9/16;border:12px solid #0b0a14;border-radius:44px;background:#000;box-shadow:0 0 0 5px var(--ol),0 30px 60px rgba(0,0,0,.5);overflow:hidden}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover}
+.phone .snd{position:absolute;right:10px;bottom:10px;min-width:44px;min-height:44px;border-radius:22px;border:3px solid var(--ol);background:#fbf8f2;color:var(--ol);font:800 13px Montserrat;padding:0 12px;cursor:pointer}
+.ch{position:absolute;bottom:-6px;width:min(150px,24vw);filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+.ch.l{left:-2%}.ch.r{right:-2%}
+.floor{position:absolute;left:-10vw;right:-10vw;bottom:0;height:60px;background:#2a2050;border-top:5px solid var(--ol)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.stage{min-height:auto;padding-bottom:20px}}
+
+/* exemplos */
+.ex{background:var(--bg2)}
+.ex .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.ex figure{margin:0;display:grid;gap:14px;justify-items:center}
+.ex .phone{width:100%;max-width:280px}
+.ex figcaption{font-weight:800;text-align:center}
+.ex figcaption small{display:block;color:var(--mute);font-weight:600;font-size:14px}
+@media(max-width:860px){.ex .grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.ex figure{scroll-snap-align:center}}
+.lead{margin-top:14px;color:var(--mute);font-size:18px;max-width:40em}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.step{background:var(--card);border:4px solid var(--ol);border-radius:26px;padding:26px;box-shadow:0 8px 0 var(--ol);display:grid;gap:12px;align-content:start}
+.step .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--y);color:var(--ol);font-weight:900;font-size:26px;border:4px solid var(--ol)}
+.step h3{font-size:22px}
+.step p{color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* inclui */
+.inc{background:linear-gradient(#3a2462,#5a2a5a 55%,#c86a7a)}
+.inc .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.list{display:grid;gap:14px;margin-top:28px;padding:0;list-style:none}
+.list li{display:flex;gap:14px;align-items:flex-start;background:rgba(18,14,36,.55);border:3px solid var(--ol);border-radius:18px;padding:14px 16px;font-weight:600}
+.list li b{display:block;font-weight:900;color:#fff}
+.list li::before{content:"";flex:none;width:26px;height:26px;margin-top:2px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%231b1424' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;border:3px solid var(--ol)}
+.scene{position:relative;aspect-ratio:1;max-width:460px;margin:0 auto;width:100%;border:5px solid var(--ol);border-radius:32px;overflow:hidden;background:linear-gradient(#ff9a7a,#ffd8a0);box-shadow:0 10px 0 var(--ol)}
+.scene .sun{position:absolute;left:50%;top:58%;width:44%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#ffe07a;box-shadow:0 0 80px 30px rgba(255,224,122,.6)}
+.scene .gr{position:absolute;left:0;right:0;bottom:0;height:26%;background:#7a4a5a;border-top:5px solid var(--ol)}
+.scene .a,.scene .b{position:absolute;bottom:18%;width:34%}
+.scene .a{left:14%}.scene .b{right:14%}
+.scene .bal{position:absolute;left:8%;right:8%;top:7%;background:#fff;color:var(--ol);border:4px solid var(--ol);border-radius:22px;padding:12px 16px;font-weight:800;text-align:center;font-size:clamp(14px,2vw,18px)}
+.scene .cap{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-weight:900;font-size:clamp(18px,3vw,26px);-webkit-text-stroke:2px var(--ol);paint-order:stroke fill}
+@media(max-width:860px){.inc .in{grid-template-columns:1fr}}
+
+/* form */
+.ord{background:var(--bg)}
+.ord .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+form{background:var(--card);border:4px solid var(--ol);border-radius:28px;padding:clamp(20px,3vw,34px);box-shadow:0 10px 0 var(--ol);display:grid;gap:18px}
+label{display:grid;gap:8px;font-weight:800;font-size:15px}
+label small{font-weight:600;color:var(--mute)}
+input,textarea,select{width:100%;font:16px Montserrat,sans-serif;color:var(--ol);background:#fbf8f2;border:3px solid var(--ol);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea{min-height:150px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.ord .in{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700}
+.chk input{width:24px;height:24px;min-height:0}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:3px dashed #4a3f78;padding-top:18px}
+.total b{font-size:28px;color:var(--y)}
+.side h2{margin-bottom:16px}
+.side .pix{margin-top:24px;background:#fbf8f2;color:var(--ol);border:4px solid var(--ol);border-radius:22px;padding:20px;box-shadow:0 8px 0 var(--ol);transform:rotate(-1.5deg)}
+.side .pix h3{font-size:22px;margin-bottom:6px}
+#done{display:none;background:#fbf8f2;color:var(--ol);border:4px solid var(--ol);border-radius:22px;padding:20px;gap:12px}
+#done pre{white-space:pre-wrap;font:14px/1.5 Montserrat;background:#efe8ff;border-radius:12px;padding:12px;margin:0;max-height:220px;overflow:auto}
+
+/* faq */
+.faq{background:var(--bg2)}
+details{background:var(--card);border:4px solid var(--ol);border-radius:20px;padding:4px 20px;margin-top:14px;box-shadow:0 6px 0 var(--ol)}
+summary{cursor:pointer;font-weight:900;font-size:18px;min-height:56px;display:flex;align-items:center}
+details p{padding:0 0 18px;color:var(--mute)}
+.cta{background:linear-gradient(#241a52,#120e24);text-align:center}
+.cta .in{display:grid;gap:22px;justify-items:center}
+footer{padding:28px max(5vw,16px);border-top:3px solid var(--ol);color:var(--mute);font-size:14px;text-align:center}
+.bigp{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:26px}
+.bigp .old{font-weight:800;color:var(--mute);font-size:15px;line-height:1.2}
+.bigp .val{font-weight:900;font-size:clamp(64px,9vw,104px);line-height:.85;color:var(--y);-webkit-text-stroke:4px var(--ol);paint-order:stroke fill;text-shadow:0 7px 0 var(--ol)}
+.bigp .val small{font-size:.38em}
+.hero .btn{min-height:64px;font-size:19px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-34px;position:relative;z-index:2}
+.trust>div{background:#fbf8f2;color:var(--ol);border:4px solid var(--ol);border-radius:20px;padding:16px 18px;box-shadow:0 7px 0 var(--ol);font-weight:900;font-size:16px;display:flex;gap:12px;align-items:center}
+.trust svg{flex:none;width:34px;height:34px}
+.trust span{display:block;font-weight:600;font-size:13px;color:#5a4f78}
+@media(max-width:760px){.trust{grid-template-columns:1fr;margin-top:-20px}}
+.go{background:var(--y);color:var(--ol);border:5px solid var(--ol);border-radius:28px;box-shadow:0 10px 0 var(--ol);padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;text-decoration:none;margin-top:44px}
+.go .ic{width:72px;height:72px;border-radius:20px;background:var(--ol);display:grid;place-items:center}
+.go h3{font-size:clamp(22px,3vw,30px)}
+.go p{font-weight:700}
+.go .pr{font-weight:900;font-size:34px}
+@media(max-width:600px){.go{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{background:var(--card);border:3px solid var(--ol);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+.wa{background:#25d366;color:#0b2a17}
+.wa svg{width:26px;height:26px}
+.float{position:absolute;background:#fbf8f2;color:var(--ol);border:4px solid var(--ol);border-radius:18px;padding:8px 14px;font-weight:900;font-size:14px;box-shadow:0 5px 0 var(--ol);z-index:3;white-space:nowrap}
+.float.f1{top:8%;left:0;transform:rotate(-6deg)}.float.f2{top:30%;right:-2%;transform:rotate(5deg);background:var(--y)}
+@media(max-width:860px){.float.f1{left:4%}.float.f2{right:4%}}
+#modal{position:fixed;inset:0;background:rgba(10,8,24,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal .box{background:#fbf8f2;color:var(--ol);border:5px solid var(--ol);border-radius:28px;box-shadow:0 12px 0 var(--ol);max-width:520px;width:100%;padding:26px;display:grid;gap:14px;max-height:92vh;overflow:auto}
+#modal h3{font-size:28px}
+#modal pre{white-space:pre-wrap;font:14px/1.5 Montserrat;background:#efe8ff;border-radius:14px;padding:14px;margin:0;max-height:200px;overflow:auto}
+#modal .x{justify-self:end;background:none;border:0;font:900 16px Montserrat;color:var(--ol);cursor:pointer;min-height:44px}
+.stepn{display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px}
+.stepn i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;border:3px solid var(--ol);background:#25d366}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo">Sua <b>história</b> em vídeo</a>
+  <div class="links"><a href="#exemplos">Exemplos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="btn" href="#pedido">Pedir</a>
+</div></nav>
+
+<header class="hero band" id="topo">
+  <div class="stars"></div>
+  <div class="in">
+    <div>
+      <h1>Sua história vai <span class="k">emocionar</span> quem assistir</h1>
+      <p class="sub">Você conta como tudo aconteceu e a gente transforma num vídeo animado com <b>personagens parecidos com vocês</b>, narração e legendas, igual aos vídeos do nosso perfil. Pronto pra você postar.</p>
+      <div class="bigp"><div class="val"><small>R$</small>10</div><div class="old">por vídeo<br>pagamento único no Pix</div></div>
+      <div class="price"><a class="btn" href="#pedido">Quero minha história em vídeo</a></div>
+      <div class="mini"><span>Você aprova o roteiro antes</span><span>Entrega no seu WhatsApp</span><span>Sem nomes, se preferir</span></div>
+    </div>
+    <div class="stage">
+      <div class="floor"></div><div class="float f1">feito com a sua história</div><div class="float f2">só R$ 10</div>
+      <div class="ch l" id="hA"></div>
+      <div class="phone"><video id="hv" src="v1.mp4" poster="v1.jpg" autoplay muted loop playsinline></video><button class="snd" type="button" data-v="hv">Ouvir</button></div>
+      <div class="ch r" id="hB"></div>
+    </div>
+  </div>
+</header>
+
+<div class="band" style="padding-block:0;background:var(--bg2)"><div class="in">
+  <div class="trust">
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#1b1424" stroke-width="4"/><path d="M12 20l5 5 11-11" stroke="#1b1424" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg><div>Você aprova antes<span>Roteiro e personagens primeiro</span></div></div>
+    <div><svg viewBox="0 0 40 40"><rect x="10" y="4" width="20" height="32" rx="5" fill="#8ad0ff" stroke="#1b1424" stroke-width="4"/><circle cx="20" cy="30" r="2.5" fill="#1b1424"/></svg><div>Pronto pra postar<span>Vertical pro TikTok e Reels</span></div></div>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#25d366" stroke="#1b1424" stroke-width="4"/><path d="M13 27l1.5-4.5A8 8 0 1 1 18 26z" fill="#fff" stroke="#1b1424" stroke-width="3" stroke-linejoin="round"/></svg><div>Tudo pelo WhatsApp<span>Pagamento e entrega</span></div></div>
+  </div>
+  <a class="go" href="#pedido">
+    <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="24" rx="5" fill="#ffd23f"/><path d="M17 14l9 6-9 6z" fill="#1b1424"/></svg></div>
+    <div><h3>Fazer meu pedido agora</h3><p>Conta sua história em 2 minutos e finaliza no WhatsApp.</p></div>
+    <div class="pr">R$ 10</div>
+  </a>
+  <div class="chips"><span>Casal</span><span>Como a gente se conheceu</span><span>Amor que acabou</span><span>Saudade</span><span>Declaração</span><span>Pedido de namoro</span><span>Amizade</span><span>Aniversário de namoro</span></div>
+</div></div>
+
+<section class="ex band" id="exemplos">
+  <div class="in">
+    <h2>Olha como <span class="k">fica</span></h2>
+    <p class="lead">Trechos de vídeos que já fizemos. O seu sai no mesmo estilo, só que com a sua história.</p>
+    <div class="grid">
+      <figure><div class="phone"><video id="e1" src="v1.mp4" poster="v1.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" data-v="e1">Ouvir</button></div><figcaption>História de um seguidor<small>De melhores amigos a casal</small></figcaption></figure>
+      <figure><div class="phone"><video id="e2" src="v2.mp4" poster="v2.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" data-v="e2">Ouvir</button></div><figcaption>Música explicada<small>Um amor que acabou sem culpa</small></figcaption></figure>
+      <figure><div class="phone"><video id="e3" src="v3.mp4" poster="v3.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" data-v="e3">Ouvir</button></div><figcaption>Saudade<small>Os beijos guardados pra depois</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="in">
+    <h2>Como <span class="k">funciona</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Você conta a história</h3><p>Preenche o formulário aqui no site: como se conheceram, o que passaram, o que sentem. Escreve do seu jeito, a gente organiza.</p></div>
+      <div class="step"><div class="n">2</div><h3>Aprova roteiro e personagens</h3><p>Te mandamos o roteiro e os personagens desenhados parecidos com vocês. Pode pedir ajuste antes de produzir.</p></div>
+      <div class="step"><div class="n">3</div><h3>Paga e recebe no WhatsApp</h3><p>Finaliza o pagamento de R$ 10 no Pix pelo WhatsApp e recebe o vídeo pronto, com uma legenda pro post. É só colocar a música e postar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="inc band">
+  <div class="in">
+    <div>
+      <h2>O que vem no <span class="k">seu vídeo</span></h2>
+      <ul class="list">
+        <li><div><b>Personagens parecidos com vocês</b>Cabelo, roupa, cor de pele: a gente desenha vocês dois.</div></li>
+        <li><div><b>Narração e legendas</b>Uma voz contando a história, com as palavras mais fortes em destaque.</div></li>
+        <li><div><b>Cenas desenhadas</b>Os lugares e momentos de vocês, tudo animado, sem nada genérico.</div></li>
+        <li><div><b>Frase de reflexão no final</b>Fechando do jeito que emociona quem assiste.</div></li>
+        <li><div><b>Nome de vocês em segredo, se quiser</b>Dá pra usar só "ele" e "ela", ou apelidos.</div></li>
+        <li><div><b>Formato pro TikTok e Reels</b>Vertical 1080×1920, sem música, pra você colocar a sua.</div></li>
+      </ul>
+    </div>
+    <div class="scene" aria-label="Cena de exemplo: casal no pôr do sol">
+      <div class="sun"></div><div class="gr"></div>
+      <div class="a" id="sA"></div><div class="b" id="sB"></div>
+      <div class="bal">Eu sempre estive aqui.</div>
+      <div class="cap">A PESSOA <span class="k">CERTA</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ord band" id="pedido">
+  <div class="in">
+    <div class="side">
+      <h2>Conta a sua <span class="k">história</span></h2>
+      <p class="lead">Preenche aqui e manda pra gente. Quanto mais detalhe, mais o vídeo vai parecer com vocês.</p>
+      <div class="pix"><h3>Como finaliza</h3><div style="display:grid;gap:10px;margin-top:8px"><div class="stepn"><i>1</i>Preenche e toca em enviar</div><div class="stepn"><i>2</i>Abre o nosso WhatsApp com a mensagem pronta</div><div class="stepn"><i>3</i>Paga R$ 10 no Pix e a gente começa</div></div></div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" required></label>
+        <label for="insta">Seu @ no Instagram ou TikTok<input id="insta" name="insta" placeholder="@seuperfil"></label>
+      </div>
+      <label for="zap">Seu WhatsApp<input id="zap" name="zap" type="tel" inputmode="tel" placeholder="(11) 90000-0000" required></label>
+      <label for="tipo">Que tipo de história?
+        <select id="tipo" name="tipo">
+          <option>História de casal</option><option>Como a gente se conheceu</option><option>Amor que acabou</option><option>Saudade de alguém</option><option>Amizade</option><option>Declaração</option><option>Outra</option>
+        </select></label>
+      <label for="hist">A sua história<small>Como começou, momentos marcantes, o que aconteceu, como estão hoje.</small><textarea id="hist" name="hist" required></textarea></label>
+      <label for="pers">Como vocês são?<small>Cabelo, cor de pele, estilo de roupa de cada um.</small><textarea id="pers" name="pers" style="min-height:90px"></textarea></label>
+      <label for="mus">Música que vocês querem (opcional)<input id="mus" name="mus" placeholder="Nome da música e do cantor"></label>
+      <label class="chk" for="anon"><input id="anon" name="anon" type="checkbox"> Não quero nomes no vídeo, só "ele" e "ela"</label>
+      <div class="total"><span>Total</span><b>R$ 10</b></div>
+      <button class="btn wa" type="submit"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>Enviar e finalizar no WhatsApp</button>
+      <p id="err" style="color:var(--p);font-weight:800;display:none">Preenche seu nome, WhatsApp e a história.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faq band" id="duvidas">
+  <div class="in">
+    <h2>Dúvidas</h2>
+    <details><summary>Quanto custa e como pago?</summary><p>R$ 10 por vídeo. Depois de enviar sua história aqui no site, abre o nosso WhatsApp com a mensagem pronta e você finaliza o pagamento no Pix por lá.</p></details>
+    <details><summary>O vídeo vem com música?</summary><p>Não. Ele vem só com a narração, pra você colocar a música que quiser direto no TikTok ou no Instagram, sem problema de direitos.</p></details>
+    <details><summary>Vocês vão postar a minha história no perfil de vocês?</summary><p>Só se você deixar. O vídeo é seu, entregue direto pra você.</p></details>
+    <details><summary>Posso não usar nomes?</summary><p>Pode. Usamos só "ele" e "ela", ou os apelidos que você escolher.</p></details>
+    <details><summary>Posso pedir mudança?</summary><p>Sim. Você aprova o roteiro e os personagens antes da produção, e pode pedir ajuste no vídeo pronto, tudo junto em uma mensagem.</p></details>
+    <details><summary>Quanto tempo demora?</summary><p>Depende da fila. A gente te passa o prazo junto com o roteiro.</p></details>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="in">
+    <h2>Toda história merece ser <span class="k">contada</span></h2>
+    <a class="btn" href="#pedido">Quero minha história em vídeo por R$ 10</a>
+  </div>
+</section>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+  <button class="x" type="button" id="mx">Fechar</button>
+  <h3 id="mt">Último passo: finalizar no WhatsApp</h3>
+  <p>Sua história tá pronta. Toca no botão verde pra abrir nosso WhatsApp com a mensagem já escrita e finalizar o pagamento de <b>R$ 10</b> no Pix.</p>
+  <pre id="msg"></pre>
+  <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>Finalizar pagamento no WhatsApp</a>
+  <button class="btn alt" type="button" id="cp">Copiar mensagem</button>
+  <p id="nowa" style="display:none;font-weight:700">WhatsApp ainda não configurado: copia a mensagem e manda no nosso direct.</p>
+</div></div>
+
+<footer>Sua história em vídeo · vídeos animados de histórias reais</footer>
+
+<script src="chars.js"></script>
+<script>
+{
+  const WHATS = ""; // número do WhatsApp com DDI e DDD, só números. Ex: 5511900000000
+  const put = (id, who, e) => { const d = document.getElementById(id); if (d && window.Chars) d.innerHTML = Chars.svg(who, { expr: e }); };
+  put("hA", "sgu", "feliz"); put("hB", "nmd", "feliz"); put("sA", "rbl", "feliz"); put("sB", "sdd", "feliz");
+
+  document.querySelectorAll(".snd").forEach((b) => b.addEventListener("click", () => {
+    const v = document.getElementById(b.dataset.v);
+    document.querySelectorAll("video").forEach((o) => { if (o !== v) { o.muted = true; } });
+    document.querySelectorAll(".snd").forEach((o) => { if (o !== b) o.textContent = "Ouvir"; });
+    v.muted = !v.muted; b.textContent = v.muted ? "Ouvir" : "Mudo";
+    v.play().catch(() => {});
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.4 });
+  document.querySelectorAll(".ex video").forEach((v) => io.observe(v));
+
+  const $ = (i) => document.getElementById(i);
+  $("f").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const nome = $("nome").value.trim(), zap = $("zap").value.trim(), hist = $("hist").value.trim();
+    $("err").style.display = nome && zap && hist ? "none" : "block";
+    if (!(nome && zap && hist)) return;
+    const t = "Oi! Acabei de enviar minha história pelo site e quero finalizar o pagamento de R$ 10 no Pix pra fazer meu vídeo.\n\n" +
+      "Nome: " + nome + "\nPerfil: " + ($("insta").value.trim() || "-") + "\nWhatsApp: " + zap +
+      "\nTipo: " + $("tipo").value + "\nSem nomes: " + ($("anon").checked ? "sim" : "não") +
+      "\nMúsica: " + ($("mus").value.trim() || "-") + "\n\nComo somos: " + ($("pers").value.trim() || "-") + "\n\nNossa história:\n" + hist;
+    $("msg").textContent = t + "\n\nPode me mandar a chave Pix?";
+    if (WHATS) { $("wa").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent($("msg").textContent); $("wa").style.display = ""; $("nowa").style.display = "none"; }
+    else { $("wa").style.display = "none"; $("nowa").style.display = "block"; }
+    $("modal").style.display = "flex";
+  });
+  $("mx").addEventListener("click", () => { $("modal").style.display = "none"; });
+  $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("modal").style.display = "none"; });
+  $("cp").addEventListener("click", () => {
+    navigator.clipboard.writeText($("msg").textContent).then(() => { $("cp").textContent = "Copiado"; }, () => { $("cp").textContent = "Selecione e copie"; });
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
